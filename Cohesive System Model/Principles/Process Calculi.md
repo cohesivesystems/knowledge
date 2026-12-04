@@ -2,7 +2,7 @@
 realm: Principles
 kind: discipline
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-03
 status: draft
 aliases:
   - Process Calculus
@@ -67,6 +67,24 @@ The chosen equivalence determines what transformations preserve meaning. Weak bi
 Operational semantics often generates a [[State Machines|labeled transition system]] whose states are process terms or congruence classes of terms. This gives process calculi a state-machine realization without reducing them to one global sequential machine: parallel syntax, name scope, synchronization, and observational equivalence retain compositional concurrency structure.
 
 Many standard labeled semantics represent independent actions through their possible interleavings. Event structures, Petri nets, pomsets, higher-dimensional automata, and other true-concurrency models retain more explicit causality and independence. A process calculus can be given such semantics, but the word “concurrent” does not by itself say whether independence is primitive or reconstructed from interleavings.
+
+### Linear and Branching, Interleaving and True Concurrency
+
+Two classic distinctions organize the choice of equivalence.
+
+- **Interleaving or true concurrency.** In CCS, when $a$ and $b$ do not communicate, the expansion law identifies $a.0 \mid b.0$ with $a.b.0 + b.a.0$ under bisimulation: concurrency is reduced to a choice of interleavings. True-concurrency semantics keep the two apart.
+- **Linear or branching time.** Trace equivalence identifies $a.(b + c)$ with $a.b + a.c$, since both have the same sequences of actions. Bisimulation distinguishes them, because in the second the choice between $b$ and $c$ is already made when $a$ occurs.
+
+Pratt's process algebra over Chu spaces, described in [[Event-State Duality#Process Algebra|event-state duality]], makes both distinctions a matter of the truth values $K$ that record how each event stands in each state. A process denotes its events and its admitted states rather than a labeled transition system, and its operators, concurrence, sequence, choice, and orthocurrence, are constraints on those states.
+
+| $K$ | $a \parallel b$ vs. $ab + ba$ | $a(b + c)$ vs. $ab + ac$ | Corresponds to |
+| --- | --- | --- | --- |
+| $\{0, 1\}$ | same | same | interleaving, linear time |
+| $\{0, \times, 1\}$ | same | distinct | interleaving, branching time |
+| $\{0, \mathsf{during}, 1\}$ | distinct | same | true concurrency, linear time |
+| $\{0, \mathsf{during}, 1, \times\}$ | distinct | distinct | true concurrency, branching time |
+
+The value $\mathsf{during}$ records that an event is in progress, which separates concurrency from interleaving. The value $\times$ records that an event was canceled, which makes visible when a choice is made. The correspondence is at the level of these distinctions rather than an identity of equivalences: Pratt's four operators include no communication, restriction, or name passing, which are central to CCS and the π-calculus. What the comparison shows is that the familiar spectrum of process equivalences can be read as a choice of truth values in an [[Element-Predicate Duality|element-predicate duality]] between events and states.
 
 ## From Lambda Calculus to Interaction
 
@@ -141,6 +159,8 @@ A lowering from a process calculus into infrastructure must preserve the selecte
 
 - Robin Milner, Joachim Parrow, and David Walker, [A Calculus of Mobile Processes, I](https://doi.org/10.1016/0890-5401(92)90008-4) and [II](https://doi.org/10.1016/0890-5401(92)90009-5), *Information and Computation* 100(1):1-77, 1992.
 - Robin Milner, [Functions as Processes](https://doi.org/10.1017/S0960129500001407), *Mathematical Structures in Computer Science* 2(2):119-141, 1992.
+- Vaughan R. Pratt, [Event-State Duality: The Enriched Case](https://doi.org/10.1007/3-540-45694-5_3), CONCUR 2002, 41-56, Section 8.
+- Vaughan R. Pratt, [Transition and Cancellation in Concurrency and Branching Time](https://doi.org/10.1017/S0960129503004031), *Mathematical Structures in Computer Science* 13(4):485-529, 2003.
 - Christian Williams, [π calculus: toward global computing](https://math.ucr.edu/home/baez/mathematical/ACTUCR/Williams_Pi.pdf), Applied Category Theory at UC Riverside, 2019.
 - John C. Baez and Christian Williams, [Enriched Lawvere Theories for Operational Semantics](https://arxiv.org/abs/1905.05636), 2019.
 - Michael Stay and L. G. Meredith, [Representing Operational Semantics with Enriched Lawvere Theories](https://arxiv.org/abs/1704.03080), 2017.

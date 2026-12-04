@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-06-28
-updated: 2026-09-27
+updated: 2026-12-03
 ---
 
 # Safety and Liveness
@@ -16,6 +16,37 @@ Safety and Liveness separate two kinds of operational property of a distributed 
 These properties are complementary but can be in tension. A system can preserve safety by refusing to act. A system can claim liveness by postponing correctness to an unbounded future. Useful operational concerns must therefore say both what is forbidden and what progress is promised under which failure, timing, retry, recovery, and fairness assumptions.
 
 A [[Metastability|metastable]] system can preserve safety while remaining trapped in a non-progressing or low-progress regime. Its liveness claim must include the load, capacity, feedback, and intervention assumptions under which the system can return to useful operation.
+
+## Temporal Formulation
+
+Safety and liveness are properties of runs: infinite sequences of states $\sigma = s_0 \to s_1 \to \cdots$ of a [[State Machines|state machine]]. Write $\sigma[0..n]$ for the finite prefix of length $n + 1$.
+
+- A property $S$ is a **safety property** when every run that violates it has a finite prefix that no continuation can repair: if $\sigma \notin S$, then for some $n$, no run beginning with $\sigma[0..n]$ is in $S$.
+- A property $L$ is a **liveness property** when no finite prefix rules it out: every finite prefix can be extended to some run in $L$.
+
+Alpern and Schneider showed that every property is the intersection of a safety property and a liveness property. In topological terms, safety properties are the closed sets of runs and liveness properties are the dense sets. The admitted runs and the properties that classify them form another instance of [[Element-Predicate Duality|element-predicate duality]], with properties as the predicates.
+
+The eventually ($\mathbf{F}$) and always ($\mathbf{G}$) operators of [[Temporal Logic#Linear Temporal Logic|linear temporal logic]] express the common forms:
+
+| Formula | Class | Reading |
+| --- | --- | --- |
+| $\mathbf{G}\,P$ | safety | $P$ always holds; an [[Invariant\|invariant]] |
+| $\mathbf{G}(P \rightarrow \mathbf{G}\,P)$ | safety | once $P$ holds it keeps holding, such as a committed decision |
+| $\mathbf{F}\,P$ | liveness | $P$ eventually holds, such as termination |
+| $\mathbf{G}(P \rightarrow \mathbf{F}\,Q)$ | liveness | every $P$ is eventually followed by $Q$, such as request and response |
+| $\mathbf{G}\,\mathbf{F}\,P$ | liveness | $P$ holds infinitely often |
+| $\mathbf{F}\,\mathbf{G}\,P$ | liveness | $P$ eventually holds forever, such as convergence |
+
+Liveness claims usually hold only under [[Fairness|fairness]] assumptions, which exclude runs in which an action is postponed forever. For an action $A$, with $\mathit{enabled}_A$ true where $A$ can be taken and $\mathit{taken}_A$ true where it is taken:
+
+$$
+\begin{aligned}
+\mathrm{WF}(A) &\equiv \mathbf{F}\,\mathbf{G}\,\mathit{enabled}_A \;\rightarrow\; \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A \\
+\mathrm{SF}(A) &\equiv \mathbf{G}\,\mathbf{F}\,\mathit{enabled}_A \;\rightarrow\; \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A
+\end{aligned}
+$$
+
+Weak fairness requires progress for an action that becomes continuously enabled; strong fairness requires progress for an action that is enabled infinitely often, even intermittently. A liveness claim then takes the form $\text{fairness} \rightarrow \text{liveness}$: for example, under weak fairness of the reply action, every request is eventually answered. Fairness assumptions are themselves liveness properties, so they never excuse a safety violation.
 
 ## Distributed Tension
 
@@ -56,6 +87,7 @@ This is why the slogan "choose two" is misleading. In the presence of a partitio
 
 ## External References
 
+- Amir Pnueli, [The Temporal Logic of Programs](https://doi.org/10.1109/SFCS.1977.32), *18th Annual Symposium on Foundations of Computer Science*, 1977.
 - Bowen Alpern and Fred B. Schneider, [Defining Liveness](https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf), Information Processing Letters, 21(4):181-185, October 1985.
 - Michael J. Fischer, Nancy A. Lynch, and Michael S. Paterson, [Impossibility of Distributed Consensus with One Faulty Process](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf), Journal of the ACM, 32(2):374-382, April 1985.
 - Maurice Herlihy and Nir Shavit, [The Topological Structure of Asynchronous Computability](https://cs.brown.edu/people/mph/HerlihyS99/p858-herlihy.pdf), Journal of the ACM, 46(6):858-923, November 1999.
