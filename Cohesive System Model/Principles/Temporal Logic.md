@@ -2,7 +2,7 @@
 realm: Principles
 kind: discipline
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-03
 status: draft
 aliases:
   - Temporal Logics
@@ -25,11 +25,55 @@ In linear-time notation, common operators include:
 
 Past-time, metric, interval, probabilistic, real-time, and epistemic extensions add other distinctions when the model requires them. “Eventually” ordinarily means at the current or some later position in every behavior covered by the formula. It does not establish a deadline or even a uniform finite bound unless the selected logic and model say so.
 
+## Linear Temporal Logic
+
+Linear temporal logic (LTL) evaluates formulas along individual runs. A run of a [[State Machines|state machine]] is an infinite sequence of states in which each step is an admissible transition:
+
+$$
+\sigma = s_0 \to s_1 \to s_2 \to \cdots
+$$
+
+Write $\sigma^{i}$ for the suffix of $\sigma$ beginning at $s_i$. A state predicate $P$ holds of a run when it holds of the run's first state, and LTL adds operators that look along the run:
+
+$$
+\begin{aligned}
+\sigma \models P &\iff P(s_0) \\
+\sigma \models \mathbf{X}\,\varphi &\iff \sigma^{1} \models \varphi \\
+\sigma \models \mathbf{F}\,\varphi &\iff \sigma^{i} \models \varphi \text{ for some } i \ge 0 \\
+\sigma \models \mathbf{G}\,\varphi &\iff \sigma^{i} \models \varphi \text{ for every } i \ge 0 \\
+\sigma \models \varphi \,\mathbf{U}\, \psi &\iff \sigma^{j} \models \psi \text{ for some } j \ge 0, \text{ and } \sigma^{i} \models \varphi \text{ for every } i < j
+\end{aligned}
+$$
+
+$\mathbf{F}$ reads eventually and $\mathbf{G}$ reads always. They are dual in the same way as $\exists$ and $\forall$: eventually is a disjunction over future positions and always is a conjunction, so negation exchanges them.
+
+$$
+\mathbf{G}\,\varphi \equiv \lnot\,\mathbf{F}\,\lnot\varphi
+\qquad
+\mathbf{F}\,\varphi \equiv \lnot\,\mathbf{G}\,\lnot\varphi
+$$
+
+Nesting them describes the long-run behavior of a run:
+
+| Formula | Reading | Example |
+| --- | --- | --- |
+| $\mathbf{G}\,P$ | $P$ always holds | an [[Invariant\|invariant]], such as no account balance below zero |
+| $\mathbf{F}\,P$ | $P$ eventually holds | a workflow eventually completes |
+| $\mathbf{G}(P \rightarrow \mathbf{F}\,Q)$ | every $P$ is eventually followed by $Q$ | every request eventually receives a response |
+| $\mathbf{G}\,\mathbf{F}\,P$ | $P$ holds infinitely often | a replica is synchronized again and again |
+| $\mathbf{F}\,\mathbf{G}\,P$ | $P$ eventually holds forever | replicas eventually converge and stay converged |
+
+The last two are dual: $\lnot\,\mathbf{G}\,\mathbf{F}\,P \equiv \mathbf{F}\,\mathbf{G}\,\lnot P$. [[Fairness]] is stated with them.
+
+A machine satisfies a formula when every run satisfies it. [[Safety and Liveness|Safety and liveness]] classify properties by the shape of their violations: $\mathbf{G}\,P$ is violated by a finite prefix that reaches a state outside $P$, while $\mathbf{F}\,P$ can be violated only by an infinite run that never reaches $P$.
+
 ## Linear and Branching Views
 
 Linear temporal logic evaluates formulas along individual linear paths. Branching-time logics distinguish alternative futures from a state and add path quantification, such as “on every path” or “on some path.” CTL constrains how path quantifiers and temporal operators combine, while CTL* permits more general nesting.
 
 The choice is semantic. A linear trace may be appropriate after [[Scheduling|scheduling]] or [[Arbitration|arbitration]] selects one execution. A branching structure preserves the alternatives that were possible before that choice. Neither view should silently erase [[Nondeterminism and Choice|nondeterminism]], concurrency, or observer-relative information that matters to the claim.
+
+Runs and formulas form another [[Element-Predicate Duality|element-predicate]] table: does run $\sigma$ satisfy formula $\varphi$? LTL is a linear-time logic, so machines with the same set of runs satisfy the same LTL formulas. In particular LTL cannot distinguish $a(b + c)$ from $ab + ac$, the branching distinction that [[Event-State Duality#Beyond Bool|cancellation]] makes visible. Branching-time logics, which quantify over the alternative futures of a state, can. For finitely branching transition systems, the Hennessy-Milner theorem makes the correspondence exact: two states satisfy the same formulas of Hennessy-Milner modal logic exactly when they are bisimilar. Modal formulas are the predicates of the coalgebraic view, and bisimulation is the identification of states that no such predicate separates.
 
 ## State, Actions, and Behaviors
 
@@ -46,7 +90,7 @@ Stuttering steps, in which the modeled variables do not change, matter when one 
 
 An [[Invariant|invariant]] is a common safety property, often written $\mathbf{G}\,I$ for a state predicate $I$. Not every safety property is a state invariant; some constrain transitions or finite history patterns.
 
-[[Fairness|Fairness]] excludes executions that indefinitely postpone eligible actions. Weak fairness requires progress for an action that remains continuously enabled; strong fairness addresses an action enabled infinitely often. Fairness is an assumption or constraint on the admitted behaviors, not a proof that the production scheduler supplies it.
+[[Fairness|Fairness]] excludes executions that indefinitely postpone eligible actions. Weak fairness requires progress for an action that remains continuously enabled, $\mathbf{F}\,\mathbf{G}\,\mathit{enabled}_A \rightarrow \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A$; strong fairness addresses an action enabled infinitely often, $\mathbf{G}\,\mathbf{F}\,\mathit{enabled}_A \rightarrow \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A$. Fairness is an assumption or constraint on the admitted behaviors, not a proof that the production scheduler supplies it.
 
 ## Cohesive Use
 
@@ -68,4 +112,5 @@ Model checking can explore a finite or finitely represented behavior space for v
 ## External References
 
 - Amir Pnueli, [The Temporal Logic of Programs](https://doi.org/10.1109/SFCS.1977.32), *18th Annual Symposium on Foundations of Computer Science*, 1977.
+- Matthew Hennessy and Robin Milner, [Algebraic Laws for Nondeterminism and Concurrency](https://doi.org/10.1145/2455.2460), *Journal of the ACM* 32(1):137-161, 1985.
 - Leslie Lamport, [The Temporal Logic of Actions](https://doi.org/10.1145/177492.177726), *ACM Transactions on Programming Languages and Systems* 16(3):872–923, 1994.

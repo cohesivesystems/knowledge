@@ -99,7 +99,7 @@ m \gg\!= (\lambda x.\, k\,x \oplus h\,x) &= (m \gg\!= k) \oplus (m \gg\!= h) && 
 \end{aligned}
 $$
 
-Lists satisfy left zero and left distribution but not right distribution. For example, $[1,2] \gg\!= (\lambda x.\, [x] \mathbin{+\!\!+} [10x])$ is $[1,10,2,20]$, while $([1,2] \gg\!= \lambda x.\,[x]) \mathbin{+\!\!+} ([1,2] \gg\!= \lambda x.\,[10x])$ is $[1,2,10,20]$. Sets and multisets satisfy right distribution because their choice is commutative. Right distribution is therefore exactly where search order becomes observable.
+Lists satisfy left zero and left distribution but not right distribution. For example, $[1,2] \gg\!= (\lambda x.\, [x] \mathbin{+\!\!+} [10x])$ is $[1,10,2,20]$, while $([1,2] \gg\!= \lambda x.\,[x]) \mathbin{+\!\!+} ([1,2] \gg\!= \lambda x.\,[10x])$ is $[1,2,10,20]$. Sets and multisets satisfy right distribution because their choice is commutative. This example shows how right distribution can change the observable enumeration order of list results.
 
 Monad associativity says that sequencing can be rebracketed coherently; it does not imply that independent computations commute or that divergent evaluation paths are confluent.
 
@@ -147,7 +147,7 @@ $$
 \{\, \mathit{go}^{n} ; \mathit{stop} \mid n \in \mathbb{N} \,\} \quad \text{admitted}, \qquad \mathit{go}^{\omega} \quad \text{excluded by the fairness condition}
 $$
 
-The tension has a history. Dijkstra argued that unbounded nondeterminism cannot be implemented, because the weakest-precondition semantics of guarded commands requires continuity, and continuity fails once a terminating program may take arbitrarily many steps without any bound. Clinger's actor semantics instead admits unbounded nondeterminism by taking fair reception of messages as a primitive guarantee of the computational model. Apt and Plotkin showed that countable nondeterminism, such as the random assignment $x := ?$ of an arbitrary natural number, has a well-defined semantics, but its fixed points need iteration beyond $\omega$ and are not continuous. Unbounded nondeterminism and fairness are closely related: a fair scheduler can simulate random assignment, and random assignment can implement fair scheduling.
+The tension has a history. Dijkstra argued that unbounded nondeterminism cannot be implemented, because the weakest-precondition semantics of guarded commands requires continuity, and continuity fails once a terminating program may take arbitrarily many steps without any bound. Clinger's actor semantics instead admits unbounded nondeterminism by taking fair reception of messages as a primitive guarantee of the computational model. Apt and Plotkin showed that countable nondeterminism, such as the random assignment $x := ?$ of an arbitrary natural number, has a well-defined semantics, but its fixed points need iteration beyond $\omega$ and are not continuous. Here, random assignment denotes nondeterministic selection of an arbitrary natural number, with no probability distribution specified. Unbounded nondeterminism and fairness are closely related: a fair scheduler can simulate random assignment, and random assignment can implement fair scheduling.
 
 Fairness is therefore a property of admissible complete executions, not something determined by a finite prefix alone. Claims about unbounded nondeterminism concern interactive or relational behavior under fairness assumptions; they should not be silently restated as claims about computing a new ordinary single-valued function.
 

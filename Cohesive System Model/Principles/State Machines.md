@@ -2,7 +2,7 @@
 realm: Principles
 kind: principle
 created: 2026-06-30
-updated: 2026-08-03
+updated: 2026-12-03
 aliases:
   - State Machine
   - Transition System
@@ -16,6 +16,8 @@ aliases:
 # State Machines
 
 State machines are a modeling principle for [[Behavior|behavior]] described by current [[State|state]], admissible [[Transition|transitions]], inputs, and outputs.
+
+State machines are the state-space view of behavior. [[Event-State Duality|Event-state duality]] relates them to the event-space view of schedules and [[Process|processes]], and [[Element-Predicate Duality|element-predicate duality]] relates them to the predicate-space view of properties and [[Assurance and Evidence|assurance]]. Category theory presents both relationships through algebras and coalgebras, described [[#Algebras, Coalgebras, and Duality|below]].
 
 A common input-output step form is:
 
@@ -91,6 +93,65 @@ $$
 $$
 
 Finite-state transducers add output, while general state-machine models may use infinite state, typed inputs, guards, observations, effects, and partial transition functions. Automata therefore provide a precise mathematical foundation for state-machine behavior without making every domain entity, process, protocol, or runtime machine a language recognizer.
+
+## Algebras, Coalgebras, and Duality
+
+A state machine can be read in two directions, and [[Algebras and Coalgebras|algebras and coalgebras]] name them. A deterministic automaton $(Q, \Sigma, \delta, q_0, F)$ illustrates both.
+
+**As an algebra.** The initial state and the transition function, $q_0 : 1 \to Q$ and $\delta : Q \times \Sigma \to Q$, form an algebra for the functor $G(X) = 1 + X \times \Sigma$. The initial algebra for $G$ is $\Sigma^{*}$, the event histories, built from the empty history by appending one event at a time. Initiality gives a unique structure-preserving map from histories to states:
+
+$$
+\mathit{reach} : \Sigma^{*} \to Q, \qquad \mathit{reach}(w) = \delta^{*}(q_0, w)
+$$
+
+This is the fold of a history into a state. [[Reconstitution]] of an [[Event Sourcing|event-sourced]] entity is this map.
+
+**As a coalgebra.** The acceptance predicate and the same transition function, $\mathit{acc} : Q \to 2$ and $\delta : Q \to Q^{\Sigma}$, form a coalgebra for the functor $F(X) = 2 \times X^{\Sigma}$. The final coalgebra for $F$ is the set of languages $2^{\Sigma^{*}}$: a language accepts when it contains the empty history, and its transition on $a$ is its derivative $a^{-1}L = \{\, w \mid aw \in L \,\}$. Finality gives a unique structure-preserving map from states to behaviors:
+
+$$
+\mathit{observe} : Q \to 2^{\Sigma^{*}}, \qquad \mathit{observe}(q) = \{\, w \mid \delta^{*}(q, w) \in F \,\}
+$$
+
+Each state is sent to the set of future histories it accepts. Two states are behaviorally equivalent, or bisimilar, exactly when they have the same image.
+
+Other machines are coalgebras for other functors, and their final coalgebras supply the corresponding notions of behavior:
+
+| Machine | Coalgebra | Behavior |
+| --- | --- | --- |
+| Deterministic automaton | $Q \to 2 \times Q^{\Sigma}$ | languages |
+| Moore machine | $Q \to O \times Q^{I}$ | functions from input histories to outputs |
+| Mealy machine | $Q \to (O \times Q)^{I}$ | causal stream functions |
+| Finitely branching labeled transition system | $Q \to \mathcal{P}_{\mathrm{fin}}(L \times Q)$ | processes up to bisimulation |
+
+### The Table Between Past and Future
+
+Composing the two maps sends a past history $u$ to the set of futures $v$ that the automaton accepts after it:
+
+$$
+\Sigma^{*} \xrightarrow{\;\mathit{reach}\;} Q \xrightarrow{\;\mathit{observe}\;} 2^{\Sigma^{*}}
+$$
+
+Written as a table with pasts as rows and futures as columns, this is the Hankel matrix of the accepted language $L$:
+
+$$
+H(u, v) = [\, uv \in L \,]
+$$
+
+The Hankel matrix is an [[Element-Predicate Duality|element-predicate]] table: past histories are the elements, and future histories serve as predicates, the tests a state passes or fails. A state machine factors the table through its states. By the Myhill-Nerode theorem, $L$ is regular exactly when $H$ has finitely many distinct rows, and the minimal automaton has one state for each distinct row. It is the factorization in which $\mathit{reach}$ is surjective, so every state is reachable, and $\mathit{observe}$ is injective, so no two states behave alike. Identifying pasts with equal rows is the separable quotient of a Chu space. Angluin's $L^{*}$ algorithm learns an automaton by filling in a finite part of this table through membership and equivalence queries.
+
+Reachability and observability are dual. Reversing an automaton's transitions exchanges them, which is why determinizing the reversal twice yields the minimal automaton, as in Brzozowski's algorithm. The same duality between reachability and observability appears for linear systems in [[Control Theory|control theory]].
+
+### Relation to Event-State Duality
+
+The algebraic view reads a state through the events that produced it. This is the schedule side of [[Event-State Duality|event-state duality]], in which a state is the set of events that have occurred. The coalgebraic view reads a state through the predicates it satisfies, the tests it passes. A state machine therefore sits between event space and predicate space, the other two corners of the [[Element-Predicate Duality#The State-Event-Predicate Triangle|state-event-predicate triangle]], and the table relating them factors through its states.
+
+Neither view replaces the other. Different histories may reach the same state, so $\mathit{reach}$ forgets how a state was reached. Different states may behave alike, so $\mathit{observe}$ forgets internal distinctions that no test can detect. A minimal machine keeps exactly the distinctions that some future can observe.
+
+## Properties and Temporal Logic
+
+The predicate-space view asks which properties a machine's behavior satisfies. A property is a predicate on runs, the infinite sequences of states $s_0 \to s_1 \to \cdots$ that the machine admits, and a machine satisfies a property when every run does. [[Temporal Logic#Linear Temporal Logic|Linear temporal logic]] builds such properties from state predicates with the eventually ($\mathbf{F}$) and always ($\mathbf{G}$) operators: $\mathbf{G}\,I$ states an [[Invariant|invariant]], $\mathbf{F}\,P$ states that $P$ is eventually reached, and $\mathbf{G}(P \rightarrow \mathbf{F}\,Q)$ states that every request is eventually answered. [[Safety and Liveness|Safety and liveness]] classify such properties, and [[Fairness|fairness]] states which runs are excluded for postponing an enabled transition forever.
+
+Which properties can tell two machines apart depends on the logic. A linear-time logic cannot distinguish machines with the same runs, while branching-time and modal logics can. For finitely branching transition systems, the Hennessy-Milner theorem makes the coalgebraic connection exact: two states satisfy the same modal formulas exactly when they are bisimilar. Modal formulas are the predicates of the coalgebraic view, and bisimulation identifies the states that no such predicate separates. See [[Temporal Logic#Linear and Branching Views|linear and branching views]].
 
 ## Composition and Correspondence
 
@@ -248,3 +309,12 @@ This composition keeps the state-machine model separate from the mechanism that 
 Restriction maps can hide labels, select a time interval, project to one [[Observer|observer]], reduce state shape, or expose only a read model. Compatibility asks whether partial views of the machine agree where they overlap. Gluing and descent ask whether compatible local runs determine a coherent larger behavior.
 
 This is especially useful when the state machine is distributed, observer-relative, partially observed, or non-sequential. The question is not only "what is the next state?" but also "which local state-machine views are compatible, and what global behavior do they determine, if any?"
+
+## External References
+
+- A. Nerode, [Linear Automaton Transformations](https://doi.org/10.1090/S0002-9939-1958-0135681-9), *Proceedings of the American Mathematical Society* 9(4):541-544, 1958.
+- Michael A. Arbib and Ernest G. Manes, [Adjoint Machines, State-Behavior Machines, and Duality](https://doi.org/10.1016/0022-4049(75)90028-6), *Journal of Pure and Applied Algebra* 6(3):313-344, 1975.
+- Dana Angluin, [Learning Regular Sets from Queries and Counterexamples](https://doi.org/10.1016/0890-5401(87)90052-6), *Information and Computation* 75(2):87-106, 1987.
+- Matthew Hennessy and Robin Milner, [Algebraic Laws for Nondeterminism and Concurrency](https://doi.org/10.1145/2455.2460), *Journal of the ACM* 32(1):137-161, 1985.
+- J. J. M. M. Rutten, [Universal Coalgebra: A Theory of Systems](https://doi.org/10.1016/S0304-3975(00)00056-6), *Theoretical Computer Science* 249(1):3-80, 2000.
+- Filippo Bonchi, Marcello M. Bonsangue, Jan J. M. M. Rutten, and Alexandra Silva, [Brzozowski's Algorithm (Co)Algebraically](https://doi.org/10.1007/978-3-642-29485-3_2), *Logic and Program Semantics*, LNCS 7230, 12-23, 2012.

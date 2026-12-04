@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-07-15
-updated: 2026-07-28
+updated: 2026-12-03
 status: draft
 aliases:
   - Fair Scheduling
@@ -27,6 +27,50 @@ Fairness refines [[Safety and Liveness|liveness]]. It does not state that every 
 Fairness claims are boundary- and failure-relative. A message cannot remain deliverable across a permanent partition under a model that treats the link as unavailable. A crashed participant is not continuously enabled unless recovery is part of the fairness assumption. Priority, cancellation, expiry, leases, and resource exhaustion can also change eligibility.
 
 Fairness can exclude [[Deadlock and Livelock|starvation]] among enabled actions, but it does not by itself break deadlock or prove that useful work completes. In a deadlock, the required action may no longer be enabled; in a livelock, fair execution may continue to select actions that collectively make no useful progress.
+
+## Formal Definitions
+
+Fairness is stated over the runs of a [[State Machines|state machine]] using the eventually ($\mathbf{F}$) and always ($\mathbf{G}$) operators of [[Temporal Logic#Linear Temporal Logic|linear temporal logic]]. Let $A$ be an action, a set of transitions such as one participant's step, one message's delivery, or one alternative of a choice. Two predicates describe how $A$ stands at position $i$ of a run $s_0 \to s_1 \to \cdots$:
+
+$$
+\begin{aligned}
+\mathit{enabled}_A &\text{ holds at } i \iff (s_i, s') \in A \text{ for some state } s' \\
+\mathit{taken}_A &\text{ holds at } i \iff (s_i, s_{i+1}) \in A
+\end{aligned}
+$$
+
+The fairness conditions differ in how often $A$ must be enabled before it must be taken:
+
+$$
+\begin{aligned}
+\text{unconditional fairness:} \quad & \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A \\
+\text{weak fairness:} \quad \mathrm{WF}(A) \;\equiv\; & \mathbf{F}\,\mathbf{G}\,\mathit{enabled}_A \;\rightarrow\; \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A \\
+\text{strong fairness:} \quad \mathrm{SF}(A) \;\equiv\; & \mathbf{G}\,\mathbf{F}\,\mathit{enabled}_A \;\rightarrow\; \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A
+\end{aligned}
+$$
+
+Weak fairness says that if $A$ is eventually enabled forever, it is taken infinitely often. Strong fairness says that if $A$ is enabled infinitely often, even with interruptions, it is taken infinitely often. Equivalent forms make the excluded runs explicit:
+
+$$
+\begin{aligned}
+\mathrm{WF}(A) &\equiv \mathbf{G}\,\mathbf{F}\,(\lnot\mathit{enabled}_A \lor \mathit{taken}_A) \\
+\mathrm{SF}(A) &\equiv \mathbf{F}\,\mathbf{G}\,\lnot\mathit{enabled}_A \;\lor\; \mathbf{G}\,\mathbf{F}\,\mathit{taken}_A
+\end{aligned}
+$$
+
+Weak fairness excludes runs in which $A$ stays enabled and is never taken. Strong fairness also excludes runs in which $A$ keeps becoming enabled and is never taken. Since $\mathbf{F}\,\mathbf{G}\,P$ implies $\mathbf{G}\,\mathbf{F}\,P$, strong fairness implies weak fairness, and unconditional fairness implies both.
+
+The difference matters whenever enabling is intermittent:
+
+| Situation | $\mathit{enabled}_A$ | Weak fairness | Strong fairness |
+| --- | --- | --- | --- |
+| A request waits on an idle worker that stays idle | eventually always | guarantees service | guarantees service |
+| A request waits on a lock that is released and immediately reacquired by others | infinitely often, never continuously | permits starvation | guarantees acquisition |
+| A message is retransmitted over a lossy link | infinitely often | permits loss forever | guarantees delivery |
+
+The third row is the fair-loss link assumption of distributed computing: a message sent infinitely often is delivered infinitely often. It is a strong-fairness assumption about the network, not a property the sender can enforce.
+
+Fairness conditions constrain only infinite behavior. Every finite prefix of a run can be extended to a fair run, so fairness never forbids a finite history. In the terms of [[Safety and Liveness|safety and liveness]], it is a liveness property. When fairness is imposed on actions of the machine itself, the specification is machine closed: the fairness condition adds no safety constraint beyond those of the transitions.
 
 ## Unbounded Delay
 
@@ -69,5 +113,7 @@ Most [[Consistency Models|consistency models]] constrain history safety rather t
 
 ## External References
 
+- Zohar Manna and Amir Pnueli, [The Temporal Logic of Reactive and Concurrent Systems: Specification](https://doi.org/10.1007/978-1-4612-0931-7), Springer, 1992.
+- Martín Abadi and Leslie Lamport, [The Existence of Refinement Mappings](https://doi.org/10.1016/0304-3975(91)90224-P), *Theoretical Computer Science* 82(2):253-284, 1991.
 - Nissim Francez, [Fairness](https://doi.org/10.1007/978-1-4612-4886-6), Springer, 1986.
 - Daniel Lehmann, Amir Pnueli, and Jonathan Stavi, [Impartiality, Justice and Fairness: The Ethics of Concurrent Termination](https://doi.org/10.1007/3-540-10843-2_22), in *Automata, Languages and Programming*, LNCS 115:264-277, 1981.

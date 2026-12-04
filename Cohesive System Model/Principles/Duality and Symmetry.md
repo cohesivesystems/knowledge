@@ -2,7 +2,7 @@
 realm: Principles
 kind: principle
 created: 2026-06-24
-updated: 2026-08-01
+updated: 2026-12-03
 ---
 
 # Duality and Symmetry
@@ -13,7 +13,8 @@ A duality is not necessarily an isomorphism. Dual concepts may determine each ot
 
 Common dualities or symmetries in the model include:
 
-- [[Event-State Duality]]: event schedules and state histories are dual views of [[Behavior|behavior]], but they are not interchangeable representations.
+- [[Element-Predicate Duality]]: a predicate is a function on elements, and an element is a function on predicates; reversing a category exchanges the two while preserving every truth value. It underlies event-state duality and relates state space, event space, and predicate space pairwise.
+- [[Event-State Duality]]: event schedules and state histories are dual views of [[Behavior|behavior]]. As occurrence structures each determines the other, but domain events carry intent and causation that state does not retain, so event and state records are not interchangeable.
 - Syntax and semantics: syntax carries form; semantics gives interpretation.
 - Input and output: an output event at one boundary may be an input event at another.
 - Client and server: each side defines a complementary interaction role relative to a protocol boundary.
