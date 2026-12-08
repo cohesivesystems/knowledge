@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-06-24
-updated: 2026-11-04
+updated: 2026-12-07
 ---
 
 # Coordination
@@ -17,7 +17,17 @@ In a distributed computation, participants take local steps that together produc
 
 [[Business Transactions]] are a common reason coordination is needed: business-level work often composes several local transitions, interactions, persistence boundaries, retries, and recovery paths into one domain outcome.
 
-Coordination mechanisms include:
+## Broad and Narrow Senses
+
+This note uses "coordination" in a broad sense: everything that makes multi-participant work coherent. The distributed-systems literature also uses a narrow, technical sense: participants must wait for, or agree on, information they cannot obtain locally before they act. Coordination avoidance, the [[CALM Theorem|CALM theorem]], and the [[CAP Theorem|CAP theorem]] use the narrow sense. Several formal accounts make it precise:
+
+- **Transducer networks (Ameloot, Neven, and Van den Bussche).** A network is coordination-free when, for every input, some distribution of that input lets it produce the full output without reading any messages. Communication is then needed only to move data, not to establish agreement.
+- **Coordination-free execution (Bailis et al.).** Each transaction can execute and commit using only the state of the replica it runs on, with no synchronous communication with other replicas. Invariant-preserving, convergent execution is achievable this way exactly when the invariant is *invariant-confluent* for the transactions.
+- **Commitments ([[Complete CALM]]).** A commitment is an output event that removes possibilities the specification does not require removing, so that no remaining possibility subsumes them. Coordination is what enforces commitments consistently across participants. Locks, timestamps, quorums, and consensus are such mechanisms.
+
+The two senses diverge on mechanisms such as [[CRDTs]], idempotent receivers, and monotone choreography. These achieve coherence in the broad sense while remaining coordination-free in the narrow sense.
+
+Mechanisms for coherent multi-participant work include the following. Transactions, two-phase commit, and consensus coordinate in the narrow sense. CRDTs and idempotent receivers avoid it.
 
 - Local transactions.
 - Distributed transactions.
@@ -56,13 +66,13 @@ The [[Safety and Liveness|safety and liveness]] view explains the cost of coordi
 
 [[Progress Conditions]] make this tradeoff operational. A blocking coordination mechanism may allow one stalled participant to prevent others from finishing. Lock-free, wait-free, monotone, or commutative designs can reduce that dependency, but only when their assumptions and weaker guarantees fit the domain.
 
-Coordination avoidance designs move work into structures where concurrent updates can be accepted without synchronously agreeing on one global order. [[CRDTs]] do this with monotonic merge or commutative operations when the domain can tolerate temporary divergence and the invariants are compatible with the data type. Probabilistic data structures can play a similar role when approximate answers are acceptable and their update or merge operations compose without central serialization.
+Coordination avoidance designs move work into structures where concurrent updates can be accepted without synchronously agreeing on one global order. [[CRDTs]] do this with inflationary state updates and least-upper-bound merge, or with commutative operations, when the domain can tolerate temporary divergence and the invariants are compatible with the data type. Probabilistic data structures can play a similar role when approximate answers are acceptable and their update or merge operations compose without central serialization.
 
-The [[CALM Theorem|CALM theorem]] gives a sharper criterion for this choice: monotone programs can be consistently distributed without coordination, while non-monotone programs require coordination or a model change that makes incompleteness, exclusion, reservation, or eventual repair explicit.
+The [[CALM Theorem|CALM theorem]] gives a sharper criterion for this choice: a problem has a consistent, coordination-free implementation exactly when it is monotone. A non-monotone problem requires coordination, or a model change that makes incompleteness, exclusion, reservation, or eventual repair explicit. [[Complete CALM]] extends the criterion to nondeterministic requirements and locates the coordination a requirement needs in its commitments. A requirement can permit several outcomes without needing coordination, as long as independently chosen outcomes can always be reconciled.
 
 The tradeoff is not "ordered" versus "unordered" in general. It is choosing which distinctions must be preserved and which can be safely forgotten, merged, approximated, or made commutative. Those choices determine the [[Consistency Models|consistency model]], [[Isolation|isolation]] level, and weak-isolation patterns the system can honestly claim.
 
-[[CRDTs]] coordinate replicated state by making the merge or operation algebra converge under concurrent updates. This reduces the need for synchronous coordination for each update, but only for data types and invariants compatible with the CRDT's convergence semantics.
+[[CRDTs]] make replicated state coherent by making the merge or operation algebra converge under concurrent updates. This removes the need for synchronous coordination for each update, but only for data types and invariants compatible with the CRDT's convergence semantics. Convergent state does not make every read safe: a query over CRDT state is coordination-free only if it is monotone.
 
 In [[CQRS]], coordination often centers on consistency under asynchrony: propagating write-side commits to read-side projections while preserving the required ordering, idempotency, freshness, and recovery semantics.
 
@@ -72,4 +82,6 @@ The right mechanism depends on the failure boundaries, persistence choices, deli
 
 ## External References
 
-- Peter Bailis, Alan Fekete, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica, [Coordination Avoidance in Database Systems](https://www.vldb.org/pvldb/vol8/p185-bailis.pdf), PVLDB 8(3):185-196, 2014.
+- Peter Bailis, Alan Fekete, Michael J. Franklin, Ali Ghodsi, Joseph M. Hellerstein, and Ion Stoica, [Coordination Avoidance in Database Systems](https://www.vldb.org/pvldb/vol8/p185-bailis.pdf), PVLDB 8(3):185-196, 2014.
+- Tom J. Ameloot, Frank Neven, and Jan Van den Bussche, [Relational Transducers for Declarative Networking](https://doi.org/10.1145/2450142.2450151), Journal of the ACM, 60(2):15, 2013.
+- Joseph M. Hellerstein, [Complete CALM: A Unified Criterion for Coordination](https://arxiv.org/abs/2602.09435), arXiv:2602.09435, 2026.

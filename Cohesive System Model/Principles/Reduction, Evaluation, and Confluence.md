@@ -2,7 +2,7 @@
 realm: Principles
 kind: principle
 created: 2026-07-15
-updated: 2026-08-08
+updated: 2026-12-07
 status: draft
 aliases:
   - Confluence
@@ -99,6 +99,7 @@ The same discipline applies beyond functional evaluation:
 - Concurrent transitions commute when either order produces equivalent state.
 - Actor message handlers tame reception-order indeterminacy when alternative orders commute or form joinable paths.
 - [[CRDTs]] converge when their update and merge algebra makes permitted delivery orders compatible under the declared assumptions.
+- The [[CALM Theorem|CALM theorem]] and [[Complete CALM]] define distributed consistency as confluence of runs: any finite set of runs can be continued to a common state at any common extension of their inputs.
 - Retry paths are coherent when duplicate or reordered work is idempotent or otherwise joinable.
 - Projections and reconstitution are confluent when independent derivation orders produce equivalent observations.
 

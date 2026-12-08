@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-06-28
-updated: 2026-08-08
+updated: 2026-12-07
 ---
 
 # Consistency Models
@@ -90,6 +90,8 @@ Session guarantees make weak or replicated systems easier to use because they pr
 
 Eventual consistency says that replicas converge if updates stop and delivery, reconciliation, or merge eventually completes.
 
+**Strong eventual consistency**, the guarantee provided by [[CRDTs]], adds a safety condition: replicas that have delivered the same set of updates have equivalent state, with no further conflict resolution or rollback. It still constrains replica state rather than what clients may conclude from reads.
+
 Eventual consistency alone does not say what intermediate observations are allowed, how conflicts are represented, whether causality is preserved, whether reads observe a consistent cut, or what merge semantics are valid. Those details must be supplied by [[Version Histories|version histories]], [[Ordering|ordering]], [[Delivery Semantics|delivery semantics]], [[CRDTs]], conflict resolution, or application-specific invariants.
 
 ## Relationship to History Shape
@@ -100,7 +102,7 @@ Linearizability and sequential consistency require a legal total order, though t
 
 Consensus-based replication is one way to manufacture a total order from a distributed history. Its [[Replica Models|replica model]] still determines which reads use that order, which replicas may lag, and how failover or reconfiguration preserves authority. [[Quorum Intersection|Quorum intersection]] may preserve overlap among deciding or read/write sets, but the complete protocol determines which values the overlap exposes and which consistency model results. Coordination-avoidance designs instead preserve less order, use merge semantics, or expose eventuality as part of the domain protocol.
 
-The [[CALM Theorem|CALM theorem]] relates consistency to program shape rather than only storage behavior: monotone programs can preserve consistent results without coordination because additional facts do not retract prior conclusions. Non-monotone programs need coordination or an explicit weaker protocol before exposing decisions that depend on completeness, absence, or exclusion.
+The [[CALM Theorem|CALM theorem]] uses a different notion of consistency: outcome consistency, meaning that every execution of a program yields the same result regardless of message order and delay. It is confluence of executions, not a predicate over operation histories, so it is not one of the models above. Monotone programs are consistent in this sense without coordination because additional facts do not retract prior conclusions. Non-monotone programs need coordination or an explicit weaker protocol before exposing decisions that depend on completeness, absence, or exclusion. [[Complete CALM]] extends this to nondeterministic specifications, and a particular consistency model can be encoded as a specification and tested against its criterion.
 
 The [[CAP Theorem|CAP theorem]] is a specific safety/liveness impossibility: under network partition, a system cannot guarantee both linearizable consistency and request availability for all non-failing nodes.
 

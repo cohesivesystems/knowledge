@@ -2,7 +2,7 @@
 realm: Architecture Practices
 kind: architecture-practice
 created: 2026-06-24
-updated: 2026-08-08
+updated: 2026-12-07
 ---
 
 # CRDTs as Architecture Practice
@@ -21,6 +21,7 @@ The practice moves part of the coordination problem into the algebra of the data
 
 - State-based CRDTs converge by merge.
 - Operation-based CRDTs converge by commutative operations under delivery assumptions.
+- Queries over replicated state must be monotone, or their results must be marked provisional.
 - Persistence and recovery must preserve causal metadata needed for convergence.
 - Invariants must be compatible with the merge or operation algebra, or else require additional coordination.
 
@@ -28,7 +29,9 @@ The practice moves part of the coordination problem into the algebra of the data
 
 CRDTs are suitable when the domain can tolerate temporary divergence and the intended state evolution can be modeled with monotonic merge or commutative updates.
 
-The [[CALM Theorem|CALM theorem]] generalizes this practice beyond CRDT implementations: monotone application logic is the part of the system that can usually remain coordination-free.
+The [[CALM Theorem|CALM theorem]] generalizes this practice beyond CRDT implementations: monotone application logic is the part of the system that can remain coordination-free.
+
+The practice must cover reads as well as updates. Convergent replica state does not make every query safe. A query over CRDT state is coordination-free only when it is monotone in the updates received, and otherwise its result must be marked provisional or obtained through coordination. [[Complete CALM]] states this test exactly.
 
 
 ## Formal relations
