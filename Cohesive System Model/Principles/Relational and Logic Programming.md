@@ -103,7 +103,7 @@ LINQ carries query structure into C# and other .NET languages. Two cases should 
 
 The second case is especially relevant to compiler-like realization. A typed host-language expression can preserve a query's compositional structure so that a provider can interpret, normalize, translate, optimize, and execute it against another substrate. Translation remains limited by the provider's supported language and by semantic differences among data sources.
 
-For Cohesive, a relational query is interpreted as a semantic [[Query|query]] relative to an [[Observer|observer]], [[Boundaries|boundary]], authority, requested [[Shape|shape]], and consistency expectation. Relational algebra describes result construction; it does not by itself determine whose facts are authoritative, whether two identifiers denote the same [[Entity|entity]], or what consistency can be promised across independent sources.
+A relational [[Query|query]] defines how to derive results from inputs. A [[Query Request|query request]] asks an [[Observer|observer]] to evaluate a query at a declared [[Boundaries|boundary]], subject to its access rules, requested [[Shape|shape]], and consistency requirements. Relational algebra describes result construction; it does not by itself determine whose facts are authoritative, whether two identifiers denote the same [[Entity|entity]], or what consistency can be promised across independent sources.
 
 ## Deductive Databases and Datalog
 

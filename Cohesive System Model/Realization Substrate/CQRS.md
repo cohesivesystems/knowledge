@@ -7,7 +7,7 @@ updated: 2026-11-05
 
 # CQRS
 
-CQRS, command query Responsibility Segregation, is a realization pattern that separates the write side that interprets [[Command|commands]] and persists authoritative change from the read side that answers [[Query|queries]] by reconstituting queryable observations.
+CQRS, command query responsibility segregation, is a realization pattern that separates the write side that interprets [[Command|commands]] and persists authoritative change from the read side that answers [[Query Request|query requests]] by evaluating [[Query|queries]] over read-side data.
 
 The broader forces, cross-realm bundle, preservation conditions, and catalog provenance belong to [[CQRS as Architecture Practice|CQRS as an architecture practice]]. This note focuses on the realization family and its operational consequences.
 

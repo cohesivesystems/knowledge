@@ -2,7 +2,7 @@
 realm: Principles
 kind: discipline
 created: 2026-08-06
-updated: 2026-12-03
+updated: 2026-12-04
 status: draft
 aliases:
   - Process Calculus
@@ -52,6 +52,40 @@ P \mid Q\{b/x\}
 $$
 
 The reduction rule gives a local interaction step. Context and structural rules determine where that step may occur inside parallel, restricted, or otherwise composed processes.
+
+### Passing a Reply Channel in C#
+
+Suppose a client wants a price quote. It creates a fresh reply channel $r$ and sends its name on a known request channel $a$. The server receives that name as $x$ and uses it to return a price $p$. In π-calculus notation with value passing, the first communication changes where the server can send:
+
+$$
+(\nu r)(\overline a\langle r\rangle.r(v).0 \mid a(x).\overline x\langle p\rangle.0)
+\longrightarrow
+(\nu r)(r(v).0 \mid \overline r\langle p\rangle.0).
+$$
+
+The substitution $r/x$ explains the new connection. The server knew only $a$ before receiving the request. In C#, the value that gives the server access to $r$ can be a writer:
+
+```csharp
+using System.Threading.Channels;
+
+var requests = Channel.CreateBounded<ChannelWriter<decimal>>(0);
+var server = ServeOnce(requests.Reader);
+
+var reply = Channel.CreateBounded<decimal>(0);
+await requests.Writer.WriteAsync(reply.Writer);
+Console.WriteLine(await reply.Reader.ReadAsync()); // 42
+await server;
+
+static async Task ServeOnce(ChannelReader<ChannelWriter<decimal>> requests)
+{
+    var respond = await requests.ReadAsync();
+    await respond.WriteAsync(42m);
+}
+```
+
+The suspended server and the client play the two roles in $P \mid Q$. Allocating `reply` realizes fresh-name creation. Sending only `reply.Writer` grants the server the ability to answer while the client retains the reader. The corresponding [[Session Types|session type example]] examines the order of actions at each endpoint.
+
+The displayed reduction models a rendezvous. In Concurrent ML, `send (a, r)` waits for a matching `recv a`. In .NET 10, capacity zero gives the C# channel the same handoff rule. A successful `await WriteAsync` means a reader has accepted the value. The reader may still be processing it. Either participant can reach the handoff first, and their continuations can resume independently afterward. [Concurrent ML lecture notes](https://www.cs.cmu.edu/~fp/courses/15312-f02/handouts/25-cml.pdf) · [.NET channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels)
 
 ## Operational Semantics and Equivalence
 

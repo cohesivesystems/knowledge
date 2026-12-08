@@ -2,7 +2,7 @@
 realm: Principles
 kind: discipline
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-04
 status: draft
 aliases:
   - Session Type
@@ -57,6 +57,41 @@ $$
 Duality establishes protocol compatibility only within the selected calculus and typing context. Payload types, label sets, subtyping, recursion, delegation, cancellation, exceptions, and asynchronous buffering can require more than a simple syntactic dual.
 
 Many session systems use [[Linear Logic|linear or affine typing]] so that an endpoint has one coherent owner and each protocol action advances its type according to one controlled use path. Linearity prevents accidental aliasing, duplicate use, or abandonment according to the system's rules; affine systems permit an endpoint to be discarded but not duplicated. Shared or replicated services require an explicit unrestricted, exponential, acquisition, or service discipline rather than silently duplicating a linear session endpoint.
+
+### A Quote Session in C#
+
+Consider one client asking one server for a price. The pair shares two dedicated .NET 10 channels, one for requests and one for replies. Both have capacity zero, so each successful send pairs with a receive. This example chooses rendezvous semantics for the session. A buffered realization would let a sender advance as soon as its message entered the queue. Reading each row from left to right gives the order of actions at that endpoint.
+
+| Role | Local session type | Actions |
+| --- | --- | --- |
+| Client | $!\mathsf{string}.?\mathsf{decimal}.\mathsf{end}$ | Send a product code, receive its price, finish. |
+| Server | $?\mathsf{string}.!\mathsf{decimal}.\mathsf{end}$ | Receive the product code, send its price, finish. |
+
+```csharp
+using System.Threading.Channels;
+
+var products = Channel.CreateBounded<string>(0);
+var prices = Channel.CreateBounded<decimal>(0);
+var server = QuoteOnce(products.Reader, prices.Writer);
+Console.WriteLine(await RequestQuote(products.Writer, prices.Reader)); // 42
+await server;
+
+static async Task<decimal> RequestQuote(
+    ChannelWriter<string> products, ChannelReader<decimal> prices)
+{
+    await products.WriteAsync("A17");
+    return await prices.ReadAsync();
+}
+
+static async Task QuoteOnce(
+    ChannelReader<string> products, ChannelWriter<decimal> prices)
+{
+    var product = await products.ReadAsync();
+    await prices.WriteAsync(product == "A17" ? 42m : 50m);
+}
+```
+
+C# checks the payload and direction of each operation. Try moving the client's price read before its product write: both methods still type-check, yet each waits for the other to send first. A session checker enforcing the displayed local types would reject the client's first action. After the receive, the client's remaining type is $\mathsf{end}$, so a second request on that endpoint would also be ill-typed. In this program the methods simply return and the channel references remain reusable. The [[Process Calculi|process calculus example]] shows how the client can give the server a fresh reply channel during the interaction.
 
 ## Binary and Multiparty Sessions
 
