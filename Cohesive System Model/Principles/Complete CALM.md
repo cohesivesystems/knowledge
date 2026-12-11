@@ -28,7 +28,7 @@ The result has three parts. It restates classical CALM at the level of a specifi
 | Consistency | The network computes $Q$ on every distribution and fair run | Runs are confluent as input grows |
 | Coordination | A network is coordination-free when, for every input, some distribution of that input lets it produce the full output without reading any messages | Commitments: output events that remove possibilities no remaining possibility subsumes |
 | Criterion | Monotonicity | Lifted Monotonicity |
-| Level | Operational: relational transducer networks | Specification: canonical runs of $P$ |
+| Level | Operational: [[Relational Transducer Networks|relational transducer networks]] | Specification: canonical runs of $P$ |
 
 For functional specifications, Complete CALM reduces to Functional CALM, which restates the Ameloot-Neven-Van den Bussche theorem at the specification level. The paper states that this restatement does not replace the operational details of the transducer result.
 

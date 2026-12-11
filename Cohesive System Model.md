@@ -56,7 +56,7 @@ Describe modeling disciplines used across the system model.
 - [[Cohesion and Coupling]]
 - [[Graph Partitioning and Software Modularization]]
 - [[Nondeterminism and Choice]], [[Reduction, Evaluation, and Confluence|reduction, evaluation, and confluence]]
-- [[CALM Theorem]], [[Complete CALM]]
+- [[CALM Theorem]], [[Complete CALM]], [[Relational Transducer Networks]]
 - [[Asynchronous Computability Theorem]]
 - [[Glitch Principle]]
 - [[Functoriality]]
