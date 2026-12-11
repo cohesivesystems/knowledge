@@ -2,7 +2,7 @@
 realm: Principles
 kind: principle
 created: 2026-07-15
-updated: 2026-12-07
+updated: 2026-12-11
 status: draft
 aliases:
   - Confluence
@@ -101,6 +101,7 @@ The same discipline applies beyond functional evaluation:
 - [[CRDTs]] converge when their update and merge algebra makes permitted delivery orders compatible under the declared assumptions.
 - The [[CALM Theorem|CALM theorem]] and [[Complete CALM]] define distributed consistency as confluence of runs: any finite set of runs can be continued to a common state at any common extension of their inputs.
 - Retry paths are coherent when duplicate or reordered work is idempotent or otherwise joinable.
+- [[Invariant Confluence|Invariant confluence]] borrows the name for a different property: merging any two reachable states that satisfy an invariant yields a state that satisfies it. It fixes the join as a merge operator and asks for validity, not for joinability by further steps.
 - Projections and reconstitution are confluent when independent derivation orders produce equivalent observations.
 
 Confluence is not the same as eventual convergence. Confluence says that branches have a common continuation. Eventual convergence additionally needs liveness assumptions such as delivery, [[Fairness|fairness]], retry, recovery, and continued execution.

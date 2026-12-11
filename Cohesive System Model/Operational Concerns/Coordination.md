@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-06-24
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # Coordination
@@ -22,7 +22,7 @@ In a distributed computation, participants take local steps that together produc
 This note uses "coordination" in a broad sense: everything that makes multi-participant work coherent. The distributed-systems literature also uses a narrow, technical sense: participants must wait for, or agree on, information they cannot obtain locally before they act. Coordination avoidance, the [[CALM Theorem|CALM theorem]], and the [[CAP Theorem|CAP theorem]] use the narrow sense. Several formal accounts make it precise:
 
 - **[[Relational Transducer Networks|Transducer networks]] (Ameloot, Neven, and Van den Bussche).** A network is coordination-free when, for every input, some distribution of that input lets it produce the full output without reading any messages. Communication is then needed only to move data, not to establish agreement.
-- **Coordination-free execution (Bailis et al.).** Each transaction can execute and commit using only the state of the replica it runs on, with no synchronous communication with other replicas. Invariant-preserving, convergent execution is achievable this way exactly when the invariant is *invariant-confluent* for the transactions.
+- **Coordination-free execution (Bailis et al.).** Each transaction can execute and commit using only the state of the replica it runs on, with no synchronous communication with other replicas. Invariant-preserving, convergent execution is achievable this way exactly when the transactions are [[Invariant Confluence|invariant-confluent]] with respect to the invariant.
 - **Commitments ([[Complete CALM]]).** A commitment is an output event that removes possibilities the specification does not require removing, so that no remaining possibility subsumes them. Coordination is what enforces commitments consistently across participants. Locks, timestamps, quorums, and consensus are such mechanisms.
 
 The two senses diverge on mechanisms such as [[CRDTs]], idempotent receivers, and monotone choreography. These achieve coherence in the broad sense while remaining coordination-free in the narrow sense.
