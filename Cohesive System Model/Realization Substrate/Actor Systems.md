@@ -2,7 +2,7 @@
 realm: Realization Substrate
 kind: realization-substrate
 created: 2026-06-24
-updated: 2026-08-20
+updated: 2026-12-11
 ---
 
 # Actor Systems
@@ -56,7 +56,7 @@ If an actor only forwards, routes, caches, or partially observes an entity, acto
 
 An actor system may interpret canonical [[Transition Models|transition models]] or advance finite activations of [[Process Graphs|process graphs]]. The actor definition, mailbox handler, state provider, timer callback, or runtime registration is not semantic authority unless it is the declared canonical definition itself. Actor-specific code and storage remain derived interpretations whose supported versions and capability boundaries must be explicit.
 
-Actor serialization can be evidence for local transition exclusion, but it does not by itself prove atomic persistence of state and emissions, durable wait registration, logical exactly-once effects, multi-actor atomicity, or process recovery. Timers, reminders, persisted state, and mailboxes can realize process requirements only when stable identities, deduplication, definition compatibility, token state, acknowledgment, and crash boundaries are preserved.
+Actor serialization can be evidence for local transition exclusion, but it does not by itself prove atomic persistence of state and emissions, durable wait registration, logical exactly-once effects, multi-actor atomicity, or process recovery. Multi-actor atomicity requires an explicit mechanism, such as [[Actor-Oriented Transactions|actor-oriented transactions]], a saga, or another coordination protocol. Timers, reminders, persisted state, and mailboxes can realize process requirements only when stable identities, deduplication, definition compatibility, token state, acknowledgment, and crash boundaries are preserved.
 
 An effect adapter hosted by an actor must not mutate authoritative entity state outside the entity's transition boundary. External results and signals return through explicit admission, observer, continuation, and transition semantics.
 

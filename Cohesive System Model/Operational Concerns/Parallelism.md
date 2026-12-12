@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-11
 status: draft
 aliases:
   - Physical Parallelism
@@ -46,6 +46,12 @@ Concurrency supplies logical scheduling freedom: the model does not establish an
 A realization may also introduce internal parallelism beneath one logically ordered step, provided the step's external dependency, observation, and completion meanings remain unchanged. Parallelism claims must therefore name both the logical unit and the physical resource boundary.
 
 [[Fork and Join|Fork and join]] commonly exposes concurrent branches that may be interleaved, multiplexed preemptively, executed simultaneously, or distributed. The fork-join graph remains stable across those choices when the realization preserves its dependency and join rules.
+
+## Degree of parallelism as a setting
+
+The number of workers, threads, partitions, or fanout branches sets the degree of parallelism. As a setting, it bounds how much execution capacity is applied at once, and it can be fixed, changed by an operator, or adjusted by a [[Control Models|control model]].
+
+It is not the same setting as a [[Concurrency Limiting|concurrency limit]], which bounds admitted work in progress. The two coincide when each unit of work occupies one worker until it completes. They diverge when work waits asynchronously: one worker can then hold many units in flight, and limiting workers no longer limits the load those units place on their dependencies.
 
 ## Modeling checks
 

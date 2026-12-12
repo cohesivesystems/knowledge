@@ -63,7 +63,7 @@ This extends [[Queueing Theory|queueing theory]] with an explicit feedback and r
 - **Replica-lag feedback.** Lag redirects consistency-sensitive reads to a leader or primary. Added load increases lag, which redirects still more work to that participant.
 - **Failover overload.** Traffic moves from a failed region or replica set to the survivors. Overload, cold state, recovery traffic, and connection imbalance keep the survivors degraded even after capacity returns.
 - **Recovery storm.** Restarted nodes simultaneously replay logs, rebuild indexes, warm caches, and rejoin replication. Recovery work consumes the capacity required to serve traffic or complete recovery, causing repeated failure or eviction.
-- **Protective shutdown that cannot reopen.** Admission control, a circuit breaker, or another safety mechanism refuses work, but its reopening condition depends on successful work that the closed regime prevents.
+- **Protective shutdown that cannot reopen.** Admission control, a [[Circuit Breaking|circuit breaker]], or another safety mechanism refuses work, but its reopening condition depends on successful work that the closed regime prevents.
 
 ## Detection and Modeling
 

@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-07-27
-updated: 2026-11-05
+updated: 2026-12-11
 aliases:
   - Distributed Control Flow
   - EIP Control Flow
@@ -16,15 +16,7 @@ Interaction control flow identifies which participant or mediating locus activel
 
 It is distinct from **data flow**, which identifies the direction in which a carried value moves. In a push interaction, the carried value and driving operation both point from the sender toward the recipient. In a pull interaction, a consumer actively fetches from a provider, so the data moves from provider to consumer while the driving operation points from consumer to provider.
 
-The term is deliberately qualified as *interaction* control flow because [[Control Flow|control flow]] is overloaded. It does not by itself mean:
-
-- Branching, looping, token progression, or sequencing within a semantic [[Process|process]] or [[Process Graphs|process graph]].
-- Host-language evaluation order or whether a logical operation waits synchronously for a result.
-- [[Orchestration and Choreography|Orchestration]] authority or ownership over a larger semantic process.
-- A control plane or [[Operational Control|operational control]] operation.
-- **[[Flow Control|Flow control]]**, which applies backpressure, credits, buffering, admission, batching, throttling, or shedding in response to capacity.
-
-These notions can interact, but none can be inferred from another.
+It is one of the qualified meanings of [[Control Flow|control flow]]: the one that concerns which participant drives each operation across an interaction boundary. [[Control Flow]] separates it from process progression, program evaluation, execution control, synchrony, and orchestration authority, and from other uses of the word *control* such as [[Operational Control|operational control]] and [[Flow Control|flow control]]. These relations can interact, but none can be inferred from another.
 
 ## Activation and Continuation
 
@@ -94,6 +86,10 @@ An arrow should identify whether it denotes data movement, interaction control, 
 Visual projections may use EIP's active and passive port affordances to make compatible connections apparent. The canonical graph should still store the boundary, role, direction, and cardinality explicitly rather than relying on a glyph as the only source of meaning.
 
 These roles are abstraction-relative. A managed service may appear as a pusher at its public output while internally using a queue, a worker pool, and active drivers. Lowering an interaction through the [[Execution Kernel|execution kernel]] may likewise introduce or remove queues and drivers, but the realization must preserve the declared semantic correspondence and make any changed latency, ordering, capacity, durability, or recovery guarantees explicit.
+
+## Formal relations
+
+- `refines`: [[Control Flow]] — Gives the qualified meaning of control flow that identifies which participant actively drives each operation at an interaction boundary, independently of data direction and process progression.
 
 ## External References
 

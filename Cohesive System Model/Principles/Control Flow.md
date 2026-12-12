@@ -2,7 +2,7 @@
 realm: Principles
 kind: principle
 created: 2026-07-28
-updated: 2026-08-17
+updated: 2026-12-11
 aliases:
   - Control-Flow Distinctions
 ---
@@ -11,7 +11,7 @@ aliases:
 
 Control flow describes how one possible action, operation, step, or continuation becomes enabled, selected, and followed by another at a declared boundary.
 
-The term is overloaded across domain processes, system graphs, programs, runtimes, interactions, and operations. Cohesive therefore treats control flow as a qualified family of relations rather than one universal edge type. A model should state what progresses, what selects the successor, which boundary observes that progression, and what an arrow or dependency means.
+The term is overloaded across domain processes, system graphs, programs, runtimes, and interactions. Cohesive therefore treats control flow as a qualified family of progression relations rather than one universal edge type. Other uses of the word *control*, such as [[Operational Control|operational control]], feedback control, and [[Overload Control|overload control]], are not kinds of control flow. [[Control Terminology|Control terminology]] separates them. A model should state what progresses, what selects the successor, which boundary observes that progression, and what an arrow or dependency means.
 
 Control does not necessarily imply a central controller. A successor may be selected by a deterministic transition, data-dependent branch, participant interaction, nondeterministic choice, scheduler, distributed protocol, or environmental event.
 
@@ -24,9 +24,6 @@ Control does not necessarily imply a central controller. A successor may be sele
 | **[[Interaction Control Flow\|interaction control flow]]** | Which participant actively pushes, fetches, polls, calls, or delivers at an interaction boundary. | [[Interaction Control Flow\|interaction control flow]] |
 | **execution control** | Which enabled activation receives execution opportunity, how its work is interleaved, and whether it continues until it yields or may be preempted. | [[Scheduling]] and [[Runtimes\|runtimes]] |
 | **control-flow synchrony** | Whether one logical operation waits for a result, observation, or completion before continuing. | [[Synchrony and Asynchrony\|synchrony and asynchrony]] |
-| **[[Operational Control\|operational control]]** | Authorized intervention that pauses, resumes, routes, drains, replays, or otherwise changes running-system behavior. | [[Operational Control\|operational control]] |
-| **[[Flow Control\|flow control]]** | How much work may be admitted or remain in flight in response to capacity. | [[Flow Control\|flow control]] |
-| **feedback control** | How observations of behavior regulate future action through a controller and actuator. | [[Control Theory\|control theory]] and [[Control Models\|control models]] |
 
 The boundary qualifier is essential. One process-progression edge may lower into several program evaluations and distributed interactions. A synchronous-looking program call may lower into queues and callbacks. A pull interaction may drive data opposite to the interaction-control direction without reversing process progression.
 
@@ -45,8 +42,9 @@ Control flow should not be inferred from:
 - **Ordering**, which constrains relative positions without necessarily selecting the next step.
 - **Scheduling**, which selects among enabled work but does not necessarily define which successors are semantically valid.
 - **Orchestration authority**, which says who owns process decision authority.
-- **Flow control**, which regulates capacity rather than branch or token progression.
-- **Feedback control**, which regulates a controlled variable rather than selecting the next semantic or program step.
+- **[[Flow Control|Flow control]]** and other [[Overload Control|overload-control]] mechanisms, which regulate how much work proceeds rather than branch or token progression.
+- **Feedback control**, described by [[Control Theory|control theory]], which regulates a controlled variable rather than selecting the next semantic or program step.
+- **[[Operational Control|Operational control]]**, which is authorized intervention in a running system rather than progression within it.
 
 These relations may align in a particular realization, but an unqualified arrow must not stand for all of them. [[Flow Views|Flow views]] should label whether an edge means carried-value movement, process progression, causality, interaction drive, or another relation.
 

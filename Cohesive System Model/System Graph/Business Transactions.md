@@ -2,7 +2,7 @@
 realm: System Graph
 kind: structural-construct
 created: 2026-06-24
-updated: 2026-08-01
+updated: 2026-12-11
 ---
 
 # Business Transactions
@@ -24,26 +24,22 @@ Examples include:
 
 ## Composition
 
-Business transactions can be expressed in [[Compositionality|compositional terms]]. They are implemented by composing lower-level semantic, operational, and realization layers:
+Business transactions can be expressed in [[Compositionality|compositional terms]]. The modeled work is realized by layered interaction protocols, substrate mechanisms, and transport. Operational concerns are not another layer; they qualify the guarantees each realization layer must provide:
 
 ```mermaid
-flowchart TD
-  business["business transaction"]
-  process["process graph and flow views"]
-  semantics["commands, queries, events,<br/>observations, transitions"]
-  interaction["application-level interaction protocols<br/>request/reply, publish/consume,<br/>durable execution, event-sourced commit"]
-  concerns["operational concerns<br/>persistence, delivery, ordering, retry,<br/>idempotency, recovery, coordination"]
-  substrate["realization substrate<br/>RPC, brokers, workflow engines,<br/>event stores, databases"]
-  transport["transport, network, and link protocols<br/>TCP, UDP, IP, Ethernet"]
-  physical["physical or electrical protocols"]
-
-  business --> process
-  process --> semantics
-  semantics --> interaction
-  interaction --> concerns
-  concerns --> substrate
-  substrate --> transport
-  transport --> physical
+%%{init: {"flowchart": {"wrappingWidth": 260, "rankSpacing": 36, "nodeSpacing": 24, "padding": 10}}}%%
+flowchart LR
+  subgraph modeled["modeled work"]
+    direction TB
+    business["business transaction"] --> process["process graph<br/>and flow views"] --> semantics["commands, queries, events,<br/>observations, transitions"]
+  end
+  subgraph realization["realization"]
+    direction TB
+    interaction["interaction protocols<br/>request/reply, publish/consume,<br/>durable execution,<br/>event-sourced commit"] --> substrate["substrate mechanisms<br/>RPC, brokers, workflow engines,<br/>event stores, databases"] --> transport["transport, link, and physical<br/>TCP, UDP, IP, Ethernet"]
+  end
+  concerns["operational concerns<br/>persistence, delivery, ordering,<br/>retry, idempotency, recovery,<br/>coordination"]
+  modeled -. "realized by" .-> realization
+  concerns -. "qualifies" .-> realization
 ```
 
 Each layer contributes local guarantees. The business transaction is correct only when those guarantees compose into the intended domain semantics. For example, an RPC response, a broker acknowledgment, a workflow checkpoint, and an event-store append may each be successful at their own boundary while still meaning different things for the business transaction.

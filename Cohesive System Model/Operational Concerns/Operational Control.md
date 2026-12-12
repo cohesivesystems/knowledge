@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-07-27
-updated: 2026-07-29
+updated: 2026-12-11
 aliases:
   - Control Plane
   - Messaging Control
@@ -17,6 +17,8 @@ Control interactions are ordinary modeled interactions with unusually broad oper
 Operational control is distinct from [[Control Flow|control flow]]. It changes or inspects how a running system behaves; control flow describes how actions or steps become enabled and follow one another at a declared layer.
 
 Operational control is also distinct from [[Control Theory|feedback control]]. A [[Control Models|control model]] may automatically exercise operational control, but its feedback law and its authority to actuate are separate claims. An authorized operator can change a limit without using a feedback controller, while a controller may compute an action that it lacks authority to apply.
+
+Many operational-control actions change the settings of [[Overload Control|overload-control]] mechanisms: a rate limit, a concurrency limit, a circuit-breaker threshold, or a retry budget. The setting can also be fixed in configuration or adjusted by a control model; operational control is the authority and channel through which any of them changes in a running system. See [[Control Terminology|control terminology]] for the other uses of the word *control*.
 
 ## Control Operations
 

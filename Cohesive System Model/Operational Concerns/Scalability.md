@@ -60,7 +60,7 @@ The controls have related but distinct scopes:
 
 - [[Admission Control and Load Shedding|Admission control]] decides whether and under which conditions responsibility for offered work is accepted.
 - [[Rate Limiting|Rate limiting]] bounds admissions over time.
-- Concurrency limiting bounds admitted work that may remain in flight.
+- [[Concurrency Limiting|Concurrency limiting]] bounds admitted work that may remain in flight.
 - [[Flow Control|Flow control]] propagates capacity information or demand between participants.
 - [[Admission Control and Load Shedding|Load shedding]] rejects, samples, or degrades selected work under overload.
 - [[Scheduling]] chooses which admitted work receives scarce execution opportunity.

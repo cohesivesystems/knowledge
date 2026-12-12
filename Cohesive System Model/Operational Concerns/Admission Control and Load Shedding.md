@@ -2,12 +2,11 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-07-29
-updated: 2026-07-29
+updated: 2026-12-11
 status: draft
 aliases:
   - Admission Control
   - Load Shedding
-  - Overload Control
 ---
 
 # Admission Control and Load Shedding
@@ -48,18 +47,7 @@ Shedding policy must state who bears the loss and how it is observed. Aggregate 
 
 ## Related Controls
 
-Admission control composes with several controls without becoming synonymous with them:
-
-| Concern | Primary question |
-| --- | --- |
-| [[Rate Limiting\|Rate limiting]] | How quickly may a subject offer, admit, or execute work under a time-based budget? |
-| Concurrency limiting | How much admitted work may remain in flight at once? |
-| [[Flow Control\|Flow control]] | How does capacity information or demand regulate work across an interaction edge? |
-| [[Control Models\|Adaptive feedback control]] | How should observations regulate a manipulated limit or policy toward an objective? |
-| [[Scheduling]] | Which admitted work receives the next execution opportunity? |
-| Circuit breaking | Should attempts to a dependency be suppressed because its recent outcomes indicate unavailability or failure? |
-| [[Routing Models\|Routing]] | Which eligible destination or path should receive the work? |
-| [[Scaling Mechanisms\|Autoscaling]] | Should resource capacity or topology be changed in response to observed demand? |
+Admission control is one member of the [[Overload Control|overload-control]] family. It decides which work is accepted, while [[Rate Limiting|rate limiting]] bounds arrivals per unit of time, [[Concurrency Limiting|concurrency limiting]] bounds work in progress, [[Flow Control|flow control]] carries capacity signals across an interaction edge, and [[Circuit Breaking|circuit breaking]] suppresses calls to a failing dependency. [[Overload Control]] compares them and describes how they compose.
 
 One system may apply all of these at different boundaries. A global rate budget can coexist with per-tenant concurrency limits, receiver-issued credits, priority scheduling, dependency circuit breakers, route selection, and a capacity controller.
 

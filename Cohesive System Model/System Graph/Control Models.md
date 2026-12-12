@@ -2,7 +2,7 @@
 realm: System Graph
 kind: structural-construct
 created: 2026-07-29
-updated: 2026-08-03
+updated: 2026-12-11
 status: draft
 aliases:
   - Control Model
@@ -57,6 +57,8 @@ The same control structure can regulate several mechanisms while preserving thei
 | Adaptive throttling | latency, useful throughput, rejection, saturation, queue age | admission rate, token rate, pacing interval, accepted fraction | [[Admission Control and Load Shedding\|admission obligations]], retry amplification, fairness, shared dependencies |
 | Adaptive batching | per-item cost, completion latency, queue age, backlog, batch fill | maximum batch size, minimum size, formation wait, flush trigger | deadlines, ordering, partial batches, effect and commit boundaries |
 | Adaptive concurrency | useful throughput, latency, saturation, lock or pool pressure | permits, workers, fetch count, in-flight limit | contention knee, locality, downstream capacity, scheduling and ownership |
+
+These are the adaptive forms of [[Overload Control|overload-control]] mechanisms and of batching. The mechanism still defines the subject, unit, enforcement point, and response when its limit is reached; the control model supplies only the setting.
 
 One block can manipulate more than one variable, but coupled actuators make attribution and tuning harder. Separate blocks can instead control rate, concurrency, and batching at different time scales. Their shared objectives and conflict policy must then be explicit.
 
@@ -116,4 +118,6 @@ The lowering must preserve units, boundaries, timing assumptions, target and pol
 
 - `arranges`: [[Observable]] — Places measured or derived signals into controller observation roles with declared units, freshness, and sampling boundaries.
 - `arranges`: [[Policy]] — Associates objectives, limits, and controller parameters with the scope and authority under which they apply.
+- `refines`: [[Control Theory]] — Places the discipline's control loop in the system graph, with explicit boundaries, controller and actuator state, authority, and actuation evidence, without fixing a controller algorithm.
+- `requires`: [[Operational Control]] — A control model can change a running system only through authorized intervention; computing an action does not grant authority to apply it.
 - `arranges`: [[Effect]] — Places controller decisions into explicit actuation obligations whose acceptance and achieved result remain separately observable.

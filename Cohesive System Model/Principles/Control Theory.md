@@ -16,7 +16,7 @@ Control theory is the discipline of regulating the behavior of a dynamical syste
 
 In Cohesive, control theory supplies language for adaptive throttling, batching, concurrency, autoscaling, queue regulation, congestion response, scheduling parameters, cache or resource allocation, and physical control without making those concerns identical. [[Control Models|Control models]] place this structure in the system graph, while [[Additive Increase Multiplicative Decrease|AIMD]], [[PID Control|PID control]], threshold policies, and model-based controllers are possible realizations.
 
-Control theory is distinct from [[Control Flow|control flow]], [[Interaction Control Flow|interaction control flow]], and [[Operational Control|operational control]]. Control flow describes progression, interaction control flow describes which participant drives an interaction, and operational control describes authorized intervention. Feedback control describes how observations of behavior are used to regulate future behavior.
+Control theory is distinct from [[Control Flow|control flow]], [[Interaction Control Flow|interaction control flow]], and [[Operational Control|operational control]]. Control flow describes progression, interaction control flow describes which participant drives an interaction, and operational control describes authorized intervention. Feedback control describes how observations of behavior are used to regulate future behavior. [[Control Terminology|Control terminology]] separates these and other uses of the word.
 
 ## Basic Control Loop
 

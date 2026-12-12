@@ -62,7 +62,7 @@ A plan should name its failure assumptions: which node, zone, region, store, bro
 
 Capacity planning and autoscaling operate at different horizons. A plan establishes the expected envelope, quotas, minimums, maximums, lead times, reserves, and escalation points. A [[Control Models|control model]] can adjust capacity inside the realizable part of that envelope through autoscaling or another actuator. It cannot create unavailable quota, shorten physical provisioning lead time, partition an unsplittable authority, or remove a shared bottleneck merely by increasing desired replicas.
 
-[[Admission Control and Load Shedding|Admission control and load shedding]], [[Rate Limiting|rate limiting]], concurrency limits, and [[Flow Control|flow control]] protect the system when demand exceeds effective capacity or new capacity cannot arrive in time. They are part of a capacity strategy, not evidence that sufficient capacity was planned.
+[[Admission Control and Load Shedding|Admission control and load shedding]], [[Rate Limiting|rate limiting]], [[Concurrency Limiting|concurrency limits]], and [[Flow Control|flow control]] protect the system when demand exceeds effective capacity or new capacity cannot arrive in time. They are part of a capacity strategy, not evidence that sufficient capacity was planned.
 
 Plans should also account for [[Metastability|metastability]]. Recovery from an overloaded regime may require demand below the ordinary sustainable rate, reserved control or recovery capacity, staggered re-entry, or a deliberate reset of backlog, retries, caches, connections, leadership, or assignments.
 
