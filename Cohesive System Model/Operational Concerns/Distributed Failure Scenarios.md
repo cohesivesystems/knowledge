@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: reference
 created: 2026-07-04
-updated: 2026-08-08
+updated: 2026-12-13
 status: draft
 aliases:
   - Distributed Failure Modes
@@ -55,6 +55,8 @@ An ambiguous external outcome occurs when a caller times out, crashes, or loses 
 Retry may duplicate the effect. Abandoning the attempt may lose a committed effect. Treating the timeout as failure invents a history the external boundary may not agree with.
 
 Typical resolutions include external idempotency keys, result lookup by operation id, durable execution checkpoints around the call, reconciliation, or a process state such as `PaymentPending` that waits for later observation before claiming completion.
+
+See the [[Refund Obligation Example|refund example]] for a worker replacement test that distinguishes a lost reply from a duplicate effect.
 
 ## Tentative observation leak
 
