@@ -2,7 +2,7 @@
 realm: Operational Concerns
 kind: operational-concern
 created: 2026-06-24
-updated: 2026-08-01
+updated: 2026-12-15
 ---
 
 # Concurrency Control
@@ -21,6 +21,7 @@ Concurrency-control mechanisms include:
 - Actor identity serialization.
 - Per-key ordering.
 - Transactional [[Isolation|isolation]].
+- [[Software Transactional Memory|Software transactional memory]] for shared in-process state.
 - [[CRDTs|CRDT]] merge or commutative-update semantics for compatible replicated state.
 
 These mechanisms have different [[Progress Conditions|progress conditions]]. A lock can be blocking if progress depends on the lock holder. Optimistic retry loops may be obstruction-free, lock-free, or wait-free only under additional assumptions about contention, scheduling, bounded retries, helping, or backoff. Actor serialization gives clear per-entity ordering, but progress still depends on mailbox delivery, scheduler fairness, and actor recovery. If an expected-version check fails, the attempted transition is rejected, no accepted state change occurs for the target entity, and the entity version remains unchanged.

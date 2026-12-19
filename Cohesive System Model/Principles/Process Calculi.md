@@ -2,7 +2,7 @@
 realm: Principles
 kind: discipline
 created: 2026-08-06
-updated: 2026-12-04
+updated: 2026-12-15
 status: draft
 aliases:
   - Process Calculus
@@ -85,7 +85,7 @@ static async Task ServeOnce(ChannelReader<ChannelWriter<decimal>> requests)
 
 The suspended server and the client play the two roles in $P \mid Q$. Allocating `reply` realizes fresh-name creation. Sending only `reply.Writer` grants the server the ability to answer while the client retains the reader. The corresponding [[Session Types|session type example]] examines the order of actions at each endpoint.
 
-The displayed reduction models a rendezvous. In Concurrent ML, `send (a, r)` waits for a matching `recv a`. In .NET 10, capacity zero gives the C# channel the same handoff rule. A successful `await WriteAsync` means a reader has accepted the value. The reader may still be processing it. Either participant can reach the handoff first, and their continuations can resume independently afterward. [Concurrent ML lecture notes](https://www.cs.cmu.edu/~fp/courses/15312-f02/handouts/25-cml.pdf) · [.NET channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels)
+The displayed reduction models a rendezvous. In Concurrent ML, `send (a, r)` waits for a matching `recv a`. In .NET 10, capacity zero gives the C# channel the same handoff rule. A successful `await WriteAsync` means a reader has accepted the value. The reader may still be processing it. Either participant can reach the handoff first, and their continuations can resume independently afterward. CML events allow only one such rendezvous as an event's commit point; [[Transactional Events|transactional events]] sequence several so that they commit together, which yields multiway rendezvous. The [[BIP Algebra of Connectors|BIP algebra of connectors]] instead declares multiway rendezvous, broadcast, and causal chains as typed connectors outside the processes. [Concurrent ML lecture notes](https://www.cs.cmu.edu/~fp/courses/15312-f02/handouts/25-cml.pdf) · [.NET channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels)
 
 ## Operational Semantics and Equivalence
 

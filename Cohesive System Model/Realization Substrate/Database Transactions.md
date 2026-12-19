@@ -2,7 +2,7 @@
 realm: Realization Substrate
 kind: realization-substrate
 created: 2026-08-01
-updated: 2026-12-11
+updated: 2026-12-15
 status: draft
 aliases:
   - Database Transaction
@@ -28,6 +28,8 @@ The word *transaction* names different things in different realms. Keeping them 
 | Operational concerns | [[Commit Boundaries]], [[ACID]], [[Isolation]], [[Durability]], [[Two-Phase Commit]] | Scoped guarantees: what commits together, what concurrent work may observe, what survives failure, and how participants agree. |
 | Realization substrate | Database transactions | A transaction manager's mechanism for one database or a declared set of resource managers. |
 | Realization substrate | [[Actor-Oriented Transactions]] | A transaction manager distributed across actors and layered over pluggable storage that offers only per-object conditional writes. |
+| Realization substrate | [[Software Transactional Memory]] | Atomic, isolated transactions over shared memory in one process, without durability. |
+| Realization substrate | [[Transactional Events]] | An all-or-nothing synchronization of several message-passing communications among threads in one runtime, without isolation or durability. |
 | Architecture practices | [[Weak Isolation Patterns]], [[Sagas]], [[Transactional Outbox]], [[Transactional Inbox]] | Bundled choices for preserving invariants and effects when one transaction boundary cannot cover the work. |
 
 ## Contract and Boundary
