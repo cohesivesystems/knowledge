@@ -2,7 +2,7 @@
 realm: System Graph
 kind: structural-construct
 created: 2026-06-29
-updated: 2026-08-08
+updated: 2026-12-13
 aliases:
   - Effects
   - Effect Structure
@@ -72,6 +72,8 @@ flowchart LR
 Each scope has a distinct meaning. The entity transition may be committed while publication remains pending. Broker publication may be acknowledged before any consumer transition occurs. Consumer processing may complete before downstream business completion is visible.
 
 The scope names what can rely on the effect and under which rule. The boundary names where that rule starts, changes, or ends.
+
+The [[Refund Obligation Example|refund example]] shows why accepting responsibility, becoming eligible to send, and learning a provider's result can happen at three different times.
 
 ## Duplicate Effects
 
